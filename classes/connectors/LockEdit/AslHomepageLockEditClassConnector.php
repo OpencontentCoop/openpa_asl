@@ -402,7 +402,7 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
                         $widgetUrl = OpenPAINI::variable(
                             'MonitoraggioPS',
                             'ScriptSrc',
-                            "https://s3.eu-west-1.amazonaws.com/static.opencityitalia.it/widgets/attesa-ps/latest/bootstrap-italia%402/js/web-formio.js"
+                            "https://static.opencityitalia.it/widgets/attesa-ps/latest/bootstrap-italia%402/js/web-formio.js"
                         );
                         $block['custom_attributes']['api'] = $apiUrl;
                         $block['custom_attributes']['html'] = '<widget-attesa-ps url="' . $apiUrl . '" city=""></widget-attesa-ps><script src="' . $widgetUrl . '"></script>';
