@@ -18,20 +18,6 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
             ],
         ],
         [
-            "block_id" => "home-monitoring",
-            "name" => "",
-            "type" => "HTML",
-            "view" => "html",
-            "custom_attributes" => [
-                "color_style" => "",
-                "container_style" => "",
-                "api" => "",
-                "html" => "",
-            ],
-            "valid_items" => [
-            ],
-        ],
-        [
             "block_id" => "home-news",
             "name" => "In evidenza",
             "type" => "ListaManuale",
@@ -155,6 +141,20 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
                 "show_all_link" => "",
                 "show_all_text" => "",
                 "intro_text" => "Scopri tutti i bandi e concorsi attivi",
+            ],
+            "valid_items" => [
+            ],
+        ],
+        [
+            "block_id" => "home-monitoring",
+            "name" => "",
+            "type" => "HTML",
+            "view" => "html",
+            "custom_attributes" => [
+                "color_style" => "",
+                "container_style" => "",
+                "api" => "",
+                "html" => "",
             ],
             "valid_items" => [
             ],
