@@ -37,5 +37,5 @@ Booking=enabled
 TopicsCountQuery=
 
 [MonitoraggioPS]
-ScriptSrc=https://static.opencityitalia.it/widgets/attesa-ps/version/0.4.2/bootstrap-italia%402/js/web-formio.js
+ScriptSrc=https://static.opencityitalia.it/widgets/attesa-ps/version/0.5.0/bootstrap-italia%402/js/web-formio.js
 */ ?>

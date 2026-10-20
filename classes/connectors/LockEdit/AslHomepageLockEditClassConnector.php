@@ -245,6 +245,7 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
             'section_monitoring_api' =>
                 $this->findBlockById('home-monitoring')['custom_attributes']['api'] ??
                 $this->findBlockById('home-monitoring', true)['custom_attributes']['api'],
+            'section_monitoring_detail' => $this->mapListaManualeToRelations('home-monitoring') ?? [],
         ];
     }
 
@@ -264,6 +265,7 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
         $schema['properties']['section_howto_items']['maxItems'] = 6;
         $schema['properties']['section_howto_items']['minItems'] = 1;
         $schema['properties']['section_usertype_items']['maxItems'] = 8;
+        $schema['properties']['section_monitoring_detail']['maxItems'] = 1;
 
         return $schema;
     }
@@ -290,6 +292,7 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
         if ($serviceContainer instanceof eZContentObject) {
             $options['fields']['section_fse_item']['browse']['subtree'] = $serviceContainer->mainNodeID();
         }
+        $options['fields']['section_monitoring_detail']['browse']['classes'] = ['pagina_sito'];
         $options['hideInitValidationError'] = false;
         return $options;
     }
@@ -397,6 +400,22 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
                     break;
 
                 case 'monitoring':
+                    $detailUrl = '';
+                    $validItems = [];
+                    foreach ((array)($data[$sectionBase . 'detail'] ?? []) as $item) {
+                        $itemObject = eZContentObject::fetch((int)$item['id']);
+                        $mainNode = $itemObject instanceof eZContentObject ? $itemObject->mainNode() : null;
+                        if ($mainNode instanceof eZContentObjectTreeNode) {
+                            $remoteId = $itemObject->attribute('remote_id');
+                            $validItems[] = $remoteId;
+                            $url = '/openpa/object/' . $remoteId;
+                            eZURI::transformURI($url, false, 'full');
+                            $detailUrl = $url;
+                            break;
+                        }
+                    }
+                    $block['valid_items'] = $validItems;
+
                     if (isset($data[$sectionBase . 'api'])) {
                         $apiUrl = $data[$sectionBase . 'api'];
                         $widgetUrl = OpenPAINI::variable(
@@ -405,7 +424,9 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
                             "https://static.opencityitalia.it/widgets/attesa-ps/latest/bootstrap-italia%402/js/web-formio.js"
                         );
                         $block['custom_attributes']['api'] = $apiUrl;
-                        $block['custom_attributes']['html'] = '<widget-attesa-ps url="' . $apiUrl . '" city=""></widget-attesa-ps><script src="' . $widgetUrl . '"></script>';
+                        $block['custom_attributes']['html'] = '<widget-attesa-ps url="' . $apiUrl . '" city=""'
+                            . ($detailUrl ? ' detail-url="' . htmlspecialchars($detailUrl, ENT_QUOTES) . '"' : '')
+                            . '></widget-attesa-ps><script src="' . $widgetUrl . '"></script>';
                     }
                     break;
 
@@ -457,7 +478,7 @@ class AslHomepageLockEditClassConnector extends LockEditClassConnector
             $block = $this->findBlockById($block);
         }
         if (isset($block['valid_items'][0])
-            && in_array($block['type'], ['Ricerca', 'ListaManuale', 'Singolo'])) {
+            && in_array($block['type'], ['Ricerca', 'ListaManuale', 'Singolo', 'HTML'])) {
             $data = [];
             foreach ($block['valid_items'] as $objectId) {
                 $object = eZContentObject::fetchByRemoteID($objectId);
